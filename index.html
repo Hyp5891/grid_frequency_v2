@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netzfrequenz</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2314302a'/%3E%3Cpath d='M6 13v6M11 10v12M16 4v24M21 10v12M26 13v6' stroke='%23f3f8f2' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+  /* Schrift: "Messwerk", angepasste Teilmenge von D-DIN. Copyright (C) 2017 Datto Inc.
+     Lizenz: SIL Open Font License 1.1, https://openfontlicense.org */
+  @font-face { font-family: Messwerk; font-weight: 400; src: url(data:font/woff2;base64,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) format("woff2"); }
+  @font-face { font-family: Messwerk; font-weight: 700; src: url(data:font/woff2;base64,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) format("woff2"); }
+
+  :root {
+    color-scheme: light;
+    --panel: #d3ddd3; --panel-2: #c2cfc3; --edge: #9fb1a2;
+    --ink: #17291f; --ink-2: #47594e;
+    --window: #14302a; --reed: #f3f8f2; --window-ink: #a9c3b5;
+    --paper: #fafdf9; --grid-1: #cfe0d3; --grid-2: #e9f2ea; --zero: #8fae99;
+    --trace: #2c3fb8;
+    --good: #128a3a; --warn: #f7b21b; --crit: #cf2f30;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --panel: #22302a; --panel-2: #2f4038; --edge: #4b6156;
+      --ink: #e7efe9; --ink-2: #a9bbb0;
+      --window: #0c1613; --reed: #f3f8f2; --window-ink: #8ea699;
+      --paper: #1a2621; --grid-1: #30443b; --grid-2: #22312b; --zero: #5c7769;
+      --trace: #9cb0ff;
+      --good: #3fc46a; --warn: #f7b21b; --crit: #f0605f;
+    }
+  }
+  *, ::before { box-sizing: border-box; }
+  body { margin: 0; background: var(--panel); color: var(--ink); font: 17px/1.45 Messwerk, "DIN Alternate", Bahnschrift, system-ui, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: clamp(16px, 2.4vw, 28px) clamp(16px, 4vw, 48px) 56px; }
+  h1, h2 { font-size: 20px; line-height: 1.3; font-weight: 700; margin: 0; }
+  header { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; align-items: center; }
+
+  #conn { display: flex; align-items: center; gap: 9px; color: var(--ink-2); }
+  #conn::before { content: ""; width: 12px; height: 12px; flex: none; border-radius: 50%; border: 2px solid var(--ink-2); }
+  #conn.on { color: var(--ink); }
+  #conn.on::before { background: var(--good); border-color: var(--good); }
+
+  .reading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 32px; margin: clamp(8px, 2vw, 20px) 0 clamp(14px, 2vw, 22px); }
+  #hz { font-size: clamp(76px, 15vw, 152px); line-height: .95; letter-spacing: -.015em; white-space: nowrap; margin-left: -.03em; }
+  #hz small { font-size: .32em; letter-spacing: 0; color: var(--ink-2); margin-left: .3em; }
+  .stale #hz, .stale .reeds { opacity: .4; }
+  .meaning { padding-bottom: clamp(0px, 1.2vw, 14px); }
+  #state { display: flex; align-items: center; gap: 9px; font-size: 20px; font-weight: 700; min-height: 1.45em; }
+  #state svg { width: 18px; height: 18px; flex: none; }
+  #dev { color: var(--ink-2); min-height: 1.45em; }
+
+  /* Zungenfrequenzmesser: je näher eine Zunge an der Netzfrequenz liegt, desto weiter schwingt sie aus */
+  .window { background: var(--window); border-radius: 6px; padding: 14px clamp(8px, 1.6vw, 20px) 10px; }
+  .reeds { display: flex; height: clamp(104px, 14vw, 150px); align-items: center; }
+  .reeds i { flex: 1; display: flex; justify-content: center; align-items: center; height: 100%; }
+  .reeds i::before {
+    content: ""; width: 62%; max-width: 16px; height: calc(12px + var(--a, 0) * (100% - 12px));
+    border: solid var(--tip, var(--reed)); border-width: 6px 0;
+    background: color-mix(in srgb, var(--tip, var(--reed)) 34%, transparent);
+    transition: height .5s ease-out;
+  }
+  .reeds[data-s="warn"] { --tip: var(--warn); }
+  .reeds[data-s="crit"] { --tip: #ff7b74; }
+  .marks { position: relative; height: 46px; margin-top: 8px; color: var(--window-ink); font-size: 15px; line-height: 20px; }
+  .marks span { position: absolute; left: var(--x); transform: translateX(-50%); }
+  .marks b { color: var(--reed); font-weight: 700; }
+  .marks .zone { top: 24px; width: 25.6%; text-align: center; border-top: 2px solid var(--window-ink); white-space: nowrap; display: flex; justify-content: center; }
+
+  .bar { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; margin: clamp(24px, 3vw, 32px) 0 12px; }
+  .ranges { display: flex; background: var(--panel-2); border-radius: 6px; padding: 3px; }
+  button { font: inherit; color: var(--ink); background: none; border: 0; border-radius: 4px; padding: 7px 16px; min-height: 38px; cursor: pointer; }
+  button:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+  button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+  button:focus-visible, #chart:focus-visible, summary:focus-visible { outline: 3px solid var(--trace); outline-offset: 2px; }
+
+  #chart { position: relative; height: clamp(270px, 37vh, 520px); background: var(--paper); touch-action: pan-y; }
+  #chart svg { display: block; width: 100%; height: 100%; }
+  #chart text { font-size: 15px; fill: var(--ink-2); }
+  #chart text.peak { fill: var(--ink); font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+  #tip { position: absolute; top: 12px; pointer-events: none; background: var(--window); color: var(--window-ink); border-radius: 4px; padding: 7px 12px; font-size: 15px; line-height: 1.35; white-space: nowrap; }
+  #tip b { display: block; font-size: 19px; color: var(--reed); }
+  #tip span { display: block; }
+
+  .stats { display: flex; flex-wrap: wrap; gap: 14px clamp(28px, 6vw, 80px); margin: 18px 0 0; }
+  .stats dt { color: var(--ink-2); }
+  .stats dd { margin: 0; font-size: 26px; line-height: 1.2; }
+  .stats dd span { display: block; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+  .note { color: var(--ink-2); font-size: 15px; max-width: 70ch; margin: 22px 0 0; }
+
+  details { margin-top: 14px; }
+  summary { cursor: pointer; width: fit-content; }
+  table { width: 100%; max-width: 520px; border-collapse: collapse; margin: 14px 0; }
+  th, td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--edge); font-weight: 400; }
+  th { color: var(--ink-2); }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  #csv { background: var(--panel-2); }
+  [hidden] { display: none !important; }
+  @media (max-width: 560px) {
+    .ranges { width: 100%; } .ranges button { flex: 1; padding: 7px 4px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .stats dd { font-size: 21px; }
+    .marks { font-size: 13px; } .reeds i::before { width: 68%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .reeds i::before { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Netzfrequenz</h1>
+    <div id="conn" role="status">Verbinde …</div>
+  </header>
+
+  <section class="stale" id="live" aria-label="Aktueller Wert">
+    <div class="reading">
+      <div id="hz"><span id="hzv">--,---</span><small>Hz</small></div>
+      <div class="meaning">
+        <div id="state"></div>
+        <div id="dev"></div>
+      </div>
+    </div>
+    <div class="window" aria-hidden="true">
+      <div class="reeds" id="reeds"></div>
+      <div class="marks">
+        <span style="--x:1.22%;transform:none;margin-left:-1.22%">49,80</span>
+        <span style="--x:25.6%">49,90</span>
+        <span style="--x:50%"><b>50,00</b></span>
+        <span style="--x:74.4%">50,10</span>
+        <span style="--x:100%;transform:translateX(-100%)">50,20</span>
+        <span class="zone" style="--x:50%">Standardbereich</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Verlauf">
+    <div class="bar">
+      <h2>Verlauf</h2>
+      <div class="ranges" id="ranges" role="group" aria-label="Zeitraum"></div>
+    </div>
+    <div id="chart" tabindex="0" role="img" aria-label="Frequenzverlauf. Mit den Pfeiltasten einzelne Werte ablesen.">
+      <svg id="svg"></svg>
+      <div id="tip" hidden></div>
+    </div>
+    <dl class="stats">
+      <div><dt>Tiefster Wert</dt><dd id="sMin">–</dd></div>
+      <div><dt>Mittelwert</dt><dd id="sAvg">–</dd></div>
+      <div><dt>Höchster Wert</dt><dd id="sMax">–</dd></div>
+    </dl>
+    <p class="note" id="note"></p>
+    <details id="tbl">
+      <summary>Minutenwerte als Tabelle</summary>
+      <table>
+        <thead><tr><th>Zeit</th><th>Tiefster</th><th>Mittel</th><th>Höchster</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <button id="csv" type="button">Alle Minutenwerte als CSV laden</button>
+    </details>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.18.0/dist/mqtt.min.js"
+        integrity="sha384-fPaUMi3iVOFDLUr6NLsuH7txZoGCxmmPYGMA00IgHv50R98C91hlsgiFF7MR08iR"
+        crossorigin="anonymous"></script>
+<script>
+"use strict";
+
+// ---------- Einstellungen ----------
+// Das Messgerät muss an denselben Broker senden (broker.hivemq.com, Port 1883 oder 8883 mit TLS)
+const BROKER = "wss://broker.hivemq.com:8884/mqtt";
+const TOPIC = "hyp/grid_frequency";
+const OPTIONS = { connectTimeout: 15000, reconnectPeriod: 5000 }; // hier später username/password ergänzen
+const VALID = [45, 55];        // Werte außerhalb werden verworfen
+const STALE_MS = 15000;        // ab dann gilt die Anzeige als veraltet
+const RAW_MS = 3600e3;         // Einzelwerte: 1 Stunde
+const KEEP_MS = 7 * 86400e3;   // Minutenwerte: 7 Tage
+
+const MIN = 60e3;
+const RANGES = [
+  { label: "5 min", ms: 5 * MIN, raw: true },
+  { label: "1 h", ms: 60 * MIN, raw: true },
+  { label: "24 h", ms: 86400e3, raw: false },
+  { label: "7 Tage", ms: KEEP_MS, raw: false }
+];
+
+const $ = id => document.getElementById(id);
+const nf = (v, d = 3) => v.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+const time = (t, sec) => new Date(t).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: sec ? "2-digit" : undefined });
+const day = t => new Date(t).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
+
+// ---------- Datenspeicher (nur in diesem Browser) ----------
+const KEY = "netzfrequenz:" + TOPIC;
+let raw = [];               // [Zeit, Hz]
+const minutes = new Map();  // Minutenbeginn -> [Anzahl, Min, Mittel, Max]
+
+function readStore() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
+}
+function mergeMinutes(list) {
+  for (const [t, ...v] of list || []) {
+    const own = minutes.get(t);
+    if (!own || own[0] < v[0]) minutes.set(t, v);
+  }
+}
+function prune() {
+  const now = Date.now();
+  raw = raw.filter(p => p[0] > now - RAW_MS);
+  for (const t of minutes.keys()) if (t < now - KEEP_MS) minutes.delete(t);
+}
+function save() {
+  mergeMinutes(readStore().m); // falls die Seite in mehreren Tabs offen ist
+  prune();
+  const m = [...minutes].sort((a, b) => a[0] - b[0])
+    .map(([t, [n, lo, avg, hi]]) => [t, n, lo, +avg.toFixed(4), hi]);
+  try { localStorage.setItem(KEY, JSON.stringify({ m, r: raw })); } catch { /* Speicher gesperrt oder voll */ }
+}
+function add(t, hz) {
+  raw.push([t, hz]);
+  const k = Math.floor(t / MIN) * MIN, m = minutes.get(k);
+  minutes.set(k, m
+    ? [m[0] + 1, Math.min(m[1], hz), m[2] + (hz - m[2]) / (m[0] + 1), Math.max(m[3], hz)]
+    : [1, hz, hz, hz]);
+}
+
+// ---------- MQTT ----------
+let connected = false, connText = "Verbinde …", last = null; // last: {t, hz, retained}
+
+// Akzeptiert "50.027 Hz", auch ohne Einheit, mit Komma oder mit Anführungszeichen
+function parse(text) {
+  const m = /^\s*"?\s*(\d{2}(?:[.,]\d+)?)\s*(?:hz)?\s*"?\s*$/i.exec(text);
+  const v = m ? Number(m[1].replace(",", ".")) : NaN;
+  return v >= VALID[0] && v <= VALID[1] ? v : null;
+}
+
+function connect() {
+  if (typeof mqtt === "undefined") {
+    connText = "MQTT-Bibliothek konnte nicht geladen werden";
+    return;
+  }
+  const client = mqtt.connect(BROKER, OPTIONS);
+  client.on("connect", () => {
+    connected = true;
+    connText = "Verbunden, warte auf Daten …";
+    client.subscribe(TOPIC, (err, granted) => {
+      if (err || (granted || []).some(g => g.qos > 2)) connText = "Topic konnte nicht abonniert werden";
+      draw();
+    });
+  });
+  client.on("close", () => {
+    connected = false;
+    connText = "Keine Verbindung zu " + new URL(BROKER).hostname + ", neuer Versuch läuft …";
+    draw();
+  });
+  client.on("error", e => console.warn("MQTT:", e.message));
+  client.on("message", (topic, payload, packet) => {
+    const hz = parse(payload.toString());
+    if (hz === null) { console.warn("Verworfen:", payload.toString().slice(0, 80)); return; }
+    const t = Date.now();
+    // Retained-Nachrichten haben unbekanntes Alter und gehören nicht in den Verlauf
+    if (!packet.retain) add(t, hz);
+    last = { t, hz, retained: packet.retain };
+    draw();
+  });
+}
+
+// ---------- Anzeige ----------
+let range = RANGES[0], points = [], geo = null, cursor = null, queued = false;
+
+function draw() {
+  if (queued || document.hidden) return;
+  queued = true;
+  requestAnimationFrame(() => { queued = false; drawLive(); drawHistory(); });
+}
+
+const ICON = {
+  good: '<circle cx="8" cy="8" r="7" fill="var(--good)"/><path d="M4.8 8.2l2.2 2.2 4.2-4.6" fill="none" stroke="#fff" stroke-width="1.8"/>',
+  warn: '<path d="M8 1l7.5 13.5H.5z" fill="var(--warn)"/><path d="M8 5.5v4.5M8 11.4v1.6" stroke="#0b0b0b" stroke-width="1.6"/>',
+  crit: '<path d="M5 1h6l4 4v6l-4 4H5l-4-4V5z" fill="var(--crit)"/><path d="M8 4v5M8 10.6v1.8" stroke="#fff" stroke-width="1.8"/>'
+};
+let shownState = "";
+
+function drawLive() {
+  const age = last ? Date.now() - last.t : Infinity;
+  const fresh = connected && last && !last.retained && age < STALE_MS;
+  $("live").classList.toggle("stale", !fresh);
+  $("conn").classList.toggle("on", !!fresh);
+  const status = fresh ? "Live"
+    : connected && last && last.retained ? "Gespeicherter Wert vom Broker, warte auf neue Daten …"
+    : connected && last ? "Keine Daten seit " + time(last.t, true)
+    : connText;
+  if ($("conn").textContent !== status) $("conn").textContent = status;
+  if (!last) return;
+
+  const mHz = Math.round((last.hz - 50) * 1000), a = Math.abs(mHz);
+  $("hzv").textContent = nf(last.hz);
+  document.title = nf(last.hz) + " Hz Netzfrequenz";
+  $("dev").textContent = a ? a + " mHz " + (mHz > 0 ? "über" : "unter") + " dem Sollwert von 50 Hz" : "Genau auf dem Sollwert von 50 Hz";
+  // Resonanz: die Zunge mit der passenden Eigenfrequenz schwingt am stärksten, ihre Nachbarn etwas mit
+  const at = Math.max(-200, Math.min(200, (last.hz - 50) * 1000));
+  for (const reed of $("reeds").children)
+    reed.style.setProperty("--a", Math.max(0, 1.04 / (1 + ((reed.dataset.f - at) / 8) ** 2) - .04).toFixed(3));
+  const s = a <= 50 ? "good" : a <= 200 ? "warn" : "crit";
+  if (s !== shownState) {
+    shownState = s;
+    $("reeds").dataset.s = s;
+    const text = { good: "Im Standardbereich", warn: "Erhöhte Abweichung", crit: "Außerhalb des Normalbetriebs" }[s];
+    $("state").innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true">' + ICON[s] + "</svg><span>" + text + "</span>";
+  }
+}
+
+// Fasst die Werte passend zur Diagrammbreite zusammen: {t, n, lo, avg, hi}, tLo/tHi = Zeit der Extremwerte
+function collect(from, to, width) {
+  const src = range.raw
+    ? raw.map(([t, f]) => [t, 1, f, f, f])
+    : [...minutes].map(([t, v]) => [t + MIN / 2, ...v]).sort((a, b) => a[0] - b[0]);
+  const size = (to - from) / Math.max(50, width / 1.5), out = [];
+  let id = null, b;
+  for (const [t, n, lo, avg, hi] of src) {
+    if (t < from || t > to + MIN) continue;
+    const k = Math.floor(t / size);
+    if (k !== id) { id = k; b = { t, n, lo, avg, hi, tLo: t, tHi: t }; out.push(b); continue; }
+    const sum = b.n + n;
+    b.t += (t - b.t) * n / sum; b.avg += (avg - b.avg) * n / sum; b.n = sum;
+    if (lo < b.lo) { b.lo = lo; b.tLo = t; }
+    if (hi > b.hi) { b.hi = hi; b.tHi = t; }
+  }
+  return { out, gap: Math.max(range.raw ? STALE_MS : 2.5 * MIN, 2.5 * size) };
+}
+
+function timeTicks(from, to, width) {
+  const narrow = width < 460, d = new Date(from), out = [];
+  const dayMode = range.ms > 86400e3;
+  const step = range.ms === 5 * MIN ? 1 : range.ms === 60 * MIN ? (narrow ? 15 : 10) : narrow ? 360 : 240; // Minuten
+  if (dayMode || step >= 60) d.setHours(0, 0, 0, 0); else d.setMinutes(0, 0, 0);
+  while (+d <= to) {
+    if (+d >= from) out.push([+d, dayMode
+      ? d.toLocaleDateString("de-DE", narrow ? { weekday: "short" } : { weekday: "short", day: "2-digit", month: "2-digit" })
+      : time(+d)]);
+    if (dayMode) d.setDate(d.getDate() + 1); else d.setMinutes(d.getMinutes() + step);
+  }
+  return out;
+}
+
+function drawHistory() {
+  const W = $("chart").clientWidth, H = $("chart").clientHeight;
+  const L = 62, R = 14, T = 12, B = 34, to = Date.now(), from = to - range.ms;
+  const { out, gap } = collect(from, to, W - L - R);
+  points = out;
+
+  // Kennzahlen
+  const stat = (id, v, t) => {
+    $(id).textContent = v === null ? "–" : nf(v) + " Hz";
+    if (t) { const s = document.createElement("span"); s.textContent = t; $(id).append(s); }
+  };
+  let lo = null, hi = null, sum = 0, n = 0;
+  for (const p of points) {
+    if (!lo || p.lo < lo.lo) lo = p;
+    if (!hi || p.hi > hi.hi) hi = p;
+    sum += p.avg * p.n; n += p.n;
+  }
+  const when = t => (range.ms > 86400e3 ? day(t) + ", " : "") + time(t, range.raw);
+  stat("sMin", lo && lo.lo, lo && when(lo.tLo));
+  stat("sAvg", n ? sum / n : null, n ? "im gewählten Zeitraum" : "");
+  stat("sMax", hi && hi.hi, hi && when(hi.tHi));
+
+  // Skala: Mindestbereich um 50 Hz, damit kleine Schwankungen nicht dramatisch wirken
+  const base = range.ms === 5 * MIN ? .025 : .05;
+  let y0 = Math.min(50 - base, lo ? lo.lo : 50), y1 = Math.max(50 + base, hi ? hi.hi : 50);
+  const pad = (y1 - y0) * .1; y0 -= pad; y1 += pad;
+  const x = t => L + (t - from) / (to - from) * (W - L - R);
+  const y = f => T + (y1 - f) / (y1 - y0) * (H - T - B);
+  const step = [.01, .02, .05, .1, .2, .5, 1, 2].find(s => (y1 - y0) / s <= 8) || 5;
+
+  let s = "";
+  const rule = (x1, y1, x2, y2, c) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--${c})"/>`;
+  for (let i = Math.ceil(y0 / step * 5); i * step / 5 <= y1; i++)
+    if (i % 5) s += rule(L, y(i * step / 5), W - R, y(i * step / 5), "grid-2");
+  const ticks = timeTicks(from, to, W);
+  for (const [t] of ticks) s += rule(x(t), T, x(t), H - B, "grid-1");
+  for (let i = Math.ceil(y0 / step - 1e-6); i * step <= y1 + 1e-9; i++) {
+    const f = i * step;
+    s += rule(L, y(f), W - R, y(f), Math.abs(f - 50) < 1e-6 ? "zero" : "grid-1")
+       + `<text x="${L - 10}" y="${y(f) + 5}" text-anchor="end">${nf(f, step === .025 ? 3 : 2)}</text>`;
+  }
+  for (const [t, label] of ticks) {
+    const px = x(t), half = label.length * 3.8;
+    if (px - half < L - 4 || px + half > W) continue;
+    s += `<text x="${px}" y="${H - 11}" text-anchor="middle">${label}</text>`;
+  }
+
+  let line = "", band = "", seg = [];
+  const flush = () => {
+    if (!seg.length) return;
+    const pt = (p, v) => x(p.t).toFixed(1) + " " + y(v).toFixed(1);
+    line += "M" + pt(seg[0], seg[0].avg) + "L" + seg.map(p => pt(p, p.avg)).join("L");
+    if (seg.some(p => p.hi - p.lo > .0005))
+      band += "M" + seg.map(p => pt(p, p.hi)).join("L") + "L" + [...seg].reverse().map(p => pt(p, p.lo)).join("L") + "Z";
+    seg = [];
+  };
+  for (const p of points) {
+    if (seg.length && p.t - seg[seg.length - 1].t > gap) flush();
+    seg.push(p);
+  }
+  flush();
+  const peak = (t, v, up) => {
+    const px = x(t), py = y(v), tx = Math.max(L + 26, Math.min(W - R - 26, px));
+    return `<circle cx="${px}" cy="${py}" r="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>`
+      + `<text class="peak" x="${tx}" y="${py + (up ? -10 : 21)}" text-anchor="middle">${nf(v)}</text>`;
+  };
+  s += `<path d="${band}" fill="var(--trace)" fill-opacity=".2"/>`
+     + `<path d="${line}" fill="none" stroke="var(--trace)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
+     + (lo && hi.hi - lo.lo > .0005 ? peak(lo.tLo, lo.lo, false) + peak(hi.tHi, hi.hi, true) : "")
+     + `<g id="cross"></g>`;
+  $("svg").innerHTML = s;
+  geo = { x, y, L, R, T, B, W, H };
+  drawCursor();
+
+  let first = Infinity;
+  for (const t of minutes.keys()) if (t < first) first = t;
+  $("note").textContent = first === Infinity
+    ? "Die Kurve füllt sich, sobald Werte eintreffen."
+    : "Aufgezeichnet in diesem Browser seit " + day(first) + ", " + time(first) + " Uhr, immer wenn die Seite offen war."
+      + (band ? " Die helle Fläche zeigt die Spanne zwischen tiefstem und höchstem Wert." : "");
+  if ($("tbl").open) drawTable();
+}
+
+// ---------- Ablesen per Maus, Touch oder Pfeiltasten ----------
+function nearest(t) {
+  let best = null;
+  for (const p of points) if (!best || Math.abs(p.t - t) < Math.abs(best.t - t)) best = p;
+  return best;
+}
+function drawCursor() {
+  const p = cursor === null ? null : nearest(cursor), tip = $("tip"), g = $("cross");
+  tip.hidden = !p;
+  if (!g) return;
+  if (!p) { g.innerHTML = ""; return; }
+  const { x, y, T, B, W, H } = geo, px = x(p.t);
+  g.innerHTML = `<line x1="${px}" x2="${px}" y1="${T}" y2="${H - B}" stroke="var(--ink)"/>`
+    + `<circle cx="${px}" cy="${y(p.avg)}" r="5" fill="var(--trace)" stroke="var(--paper)" stroke-width="2"/>`;
+  tip.replaceChildren();
+  const b = document.createElement("b"); b.textContent = nf(p.avg) + " Hz"; tip.append(b);
+  const row = text => { const e = document.createElement("span"); e.textContent = text; tip.append(e); };
+  if (p.hi - p.lo > .0005) row(nf(p.lo) + " bis " + nf(p.hi));
+  row((range.raw ? "" : day(p.t) + ", ") + time(p.t, range.raw));
+  const w = tip.offsetWidth;
+  tip.style.left = Math.max(0, px + 12 + w > W ? px - 12 - w : px + 12) + "px";
+}
+$("chart").addEventListener("pointermove", e => {
+  if (!geo) return;
+  const px = e.clientX - $("chart").getBoundingClientRect().left;
+  const to = Date.now(), from = to - range.ms;
+  cursor = from + (px - geo.L) / (geo.W - geo.L - geo.R) * (to - from);
+  drawCursor();
+});
+$("chart").addEventListener("pointerleave", () => { cursor = null; drawCursor(); });
+$("chart").addEventListener("blur", () => { cursor = null; drawCursor(); });
+$("chart").addEventListener("keydown", e => {
+  const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (!dir || !points.length) return;
+  e.preventDefault();
+  const i = cursor === null ? points.length - 1 : points.indexOf(nearest(cursor)) + dir;
+  cursor = points[Math.max(0, Math.min(points.length - 1, i))].t;
+  drawCursor();
+});
+
+// ---------- Tabelle und CSV ----------
+const sorted = () => [...minutes].sort((a, b) => a[0] - b[0]);
+function drawTable() {
+  $("rows").replaceChildren(...sorted().slice(-30).reverse().map(([t, [, lo, avg, hi]]) => {
+    const tr = document.createElement("tr");
+    for (const c of [time(t), nf(lo), nf(avg), nf(hi)]) {
+      const td = document.createElement("td"); td.textContent = c; tr.append(td);
+    }
+    return tr;
+  }));
+}
+$("tbl").addEventListener("toggle", drawTable);
+$("csv").addEventListener("click", () => {
+  const csv = "zeit_utc;anzahl;min_hz;mittel_hz;max_hz\n" + sorted()
+    .map(([t, [n, lo, avg, hi]]) => [new Date(t).toISOString(), n, ...[lo, avg, hi].map(v => v.toFixed(4).replace(".", ","))].join(";"))
+    .join("\n") + "\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = "netzfrequenz.csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+// ---------- Start ----------
+for (let f = -200; f <= 200; f += 10) { // 41 Zungen von 49,80 bis 50,20 Hz
+  const reed = document.createElement("i");
+  reed.dataset.f = f;
+  $("reeds").append(reed);
+}
+for (const r of RANGES) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = r.label; b.setAttribute("aria-pressed", r === range);
+  b.addEventListener("click", () => {
+    range = r; cursor = null;
+    for (const o of $("ranges").children) o.setAttribute("aria-pressed", o === b);
+    draw();
+  });
+  $("ranges").append(b);
+}
+const stored = readStore();
+mergeMinutes(stored.m);
+raw = stored.r || [];
+prune();
+connect();
+draw();
+setInterval(draw, 1000);
+setInterval(save, 30000);
+addEventListener("pagehide", save);
+document.addEventListener("visibilitychange", () => document.hidden ? save() : draw());
+new ResizeObserver(draw).observe($("chart"));
+</script>
+</body>
+</html>
